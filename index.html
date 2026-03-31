@@ -1,29 +1,28 @@
-
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Un café con la Palabra - Presentación Completa</title>
+    <title>Un café con la Palabra - Presentación Responsiva</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-/* 1. CONFIGURACIÓN CORE - Diseño Realista y Profesional para Zoom */
+/* 1. CONFIGURACIÓN CORE - Diseño Realista, Profesional y Responsivo */
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  background-color: #1a202c; /* Fondo oscuro profesional */
-  display: grid;
-  gap: 30px;
-  grid-template-columns: 1fr;
+  background-color: #1a202c; /* Fondo oscuro profesional para la "sala" de Zoom */
   margin: 0;
-  min-height: 100vh;
-  padding: 40px 0;
-  place-items: center;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .slide-container {
@@ -33,16 +32,17 @@ body {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
-  font-family: 'Montserrat', sans-serif;
-  height: 720px;
   justify-content: flex-start;
-  overflow: hidden;
-  padding: 60px;
+  padding: 40px;
   position: relative;
-  width: 1280px;
+  width: 100vw; /* Ocupa todo el ancho de la ventana */
+  min-height: 100vh; /* Ocupa al menos todo el alto de la ventana */
+  max-width: 1280px; /* Ancho máximo para pantallas grandes */
+  margin: 0 auto 40px auto; /* Centrar y separar diapositivas */
+  overflow-x: hidden; /* Evitar scroll horizontal */
 }
 
-/* Gráficos Decorativos Realistas */
+/* Decoraciones Abstractas para Vitalidad */
 .slide-container::before {
   content: '';
   position: absolute;
@@ -54,25 +54,14 @@ body {
   z-index: 10;
 }
 
-.slide-container::after {
-  content: '';
-  position: absolute;
-  bottom: -50px;
-  right: -50px;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
-  z-index: 0;
-}
-
 .slide-container>* {
   position: relative;
   z-index: 1;
 }
 
-/* 2. TIPOGRAFÍA */
+/* 2. TIPOGRAFÍA Y TÍTULOS */
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   color: #1e293b;
   font-family: 'Playfair Display', serif;
   margin: 0;
@@ -80,14 +69,14 @@ h1, h2, h3 {
 
 p, li, th, td {
   color: #334155;
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 1.2rem; /* Usamos 'rem' para escalado */
+  line-height: 1.6;
 }
 
 .slide-title {
-  font-size: 48px;
+  font-size: 3rem; /* Tamaño base para títulos */
   font-weight: 700;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
   text-align: left;
   width: 100%;
   color: #1e293b;
@@ -121,17 +110,18 @@ p, li, th, td {
   justify-content: center;
   align-items: center;
   text-align: center;
+  padding: 40px;
 }
 
 .title-layout h1 {
-  font-size: 85px;
+  font-size: 5rem; /* Tamaño muy grande para portada, se reducirá en móvil */
   margin-bottom: 20px;
   color: #1e293b;
   letter-spacing: -2px;
 }
 
 .title-layout .subtitle {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 300;
   color: #d4af37;
   font-style: italic;
@@ -139,15 +129,15 @@ p, li, th, td {
 
 .two-column {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  grid-template-columns: 1fr 1fr; /* 2 columnas para escritorio */
+  gap: 40px;
   width: 100%;
   align-items: center;
 }
 
 .image-wrapper {
   border-radius: 12px;
-  height: 420px;
+  height: 400px; /* Alto fijo para escritorio, se ajustará en móvil */
   overflow: hidden;
   width: 100%;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
@@ -162,17 +152,21 @@ p, li, th, td {
 
 .tile-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas para escritorio */
+  gap: 20px;
   width: 100%;
 }
 
 .tile {
   background: white;
   border-radius: 16px;
-  padding: 40px;
+  padding: 30px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   border-bottom: 6px solid #d4af37;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   height: 100%;
 }
 
@@ -183,8 +177,8 @@ p, li, th, td {
 }
 
 .tile h3 {
-  font-size: 24px;
-  margin-bottom: 15px;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
 }
@@ -197,7 +191,7 @@ p, li, th, td {
 }
 
 .bleed-image-layout .content-container {
-  padding: 80px 60px;
+  padding: 60px 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -205,8 +199,8 @@ p, li, th, td {
 }
 
 .bleed-image-layout img {
-  height: 720px;
   width: 100%;
+  height: 100%; /* Ajuste para escritorio, cambiará en móvil */
   object-fit: cover;
 }
 
@@ -221,10 +215,11 @@ p, li, th, td {
 
 .overlay-box {
   background: rgba(255, 255, 255, 0.95);
-  padding: 60px;
+  padding: 40px;
   max-width: 900px;
   border-left: 10px solid #d4af37;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  width: 90%; /* Ocupa casi todo el ancho en móvil */
 }
 
 /* Tabla Estilizada */
@@ -240,7 +235,7 @@ table {
 th {
   background-color: #1e293b;
   color: white;
-  padding: 25px;
+  padding: 20px;
   font-family: 'Montserrat', sans-serif;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -248,16 +243,16 @@ th {
 
 td {
   background-color: white;
-  padding: 25px;
+  padding: 20px;
   border-bottom: 1px solid #f1f5f9;
 }
 
 tr:last-child td { border-bottom: none; }
 
-/* Gráfico de Tendencia Estilizado */
+/* Gráfico de Meditación */
 .area-chart-container {
   width: 100%;
-  height: 300px;
+  height: 250px;
   margin-top: 20px;
 }
 
@@ -266,35 +261,91 @@ tr:last-child td { border-bottom: none; }
   font-size: 14px;
 }
 
+/* 4. AJUSTES ESPECÍFICOS PARA DISPOSITIVOS MÓVILES (Celulares) */
+@media (max-width: 1000px) {
+  .slide-container {
+    padding: 20px; /* Reducimos padding lateral en móvil */
+  }
+
+  .slide-title {
+    font-size: 2.2rem;
+    flex-wrap: wrap; /* Título puede romper en varias líneas */
+  }
+
+  .title-layout h1 {
+    font-size: 3rem; /* Reducimos título de portada */
+  }
+
+  .title-layout .subtitle {
+    font-size: 1.5rem;
+  }
+
+  p, li, th, td {
+    font-size: 1.1rem; /* Texto ligeramente más pequeño pero legible */
+  }
+
+  .two-column {
+    grid-template-columns: 1fr; /* Stack horizontal a vertical */
+    gap: 20px;
+  }
+
+  .image-wrapper {
+    height: 300px; /* Alto más bajo para móvil */
+  }
+
+  .tile-container {
+    grid-template-columns: 1fr; /* Stack horizontal a vertical para tiles */
+  }
+
+  .tile {
+    padding: 20px;
+  }
+
+  .bleed-image-layout {
+    grid-template-columns: 1fr; /* Stack vertical para bleed layout */
+  }
+
+  .bleed-image-layout img {
+    height: 300px; /* Alto más bajo para móvil */
+    grid-row: 1; /* Imagen arriba del texto */
+  }
+
+  .bleed-image-layout .content-container {
+    padding: 30px 20px;
+    grid-row: 2; /* Texto abajo de la imagen */
+  }
+
+  .overlay-box {
+    padding: 30px 20px;
+  }
+}
+
     </style>
 </head>
 <body>
 
-<!-- Slide 1: Portada -->
 <div class="slide-container" id="slide1">
     <div class="title-layout">
         <h1>Un café con la Palabra</h1>
         <p class="subtitle">Bienvenidos a este espacio con la Palabra</p>
-        <div style="margin-top: 50px; width: 120px; height: 4px; background: #d4af37;"></div>
+        <div style="margin-top: 30px; width: 80px; height: 4px; background: #d4af37;"></div>
     </div>
 </div>
 
-<!-- Slide 2: Introducción -->
 <div class="slide-container" id="slide2">
     <h2 class="slide-title">Bienvenidos</h2>
     <div class="content-area">
         <div class="two-column">
             <div class="image-wrapper">
-                <img src="img/foto2.jpg" alt="Taza de café y biblia abierta">
+                <img src="img/foto2.jpg" alt="Luz de mañana sobre mesa de estudio">
             </div>
             <div>
-                <p style="font-family: 'Lora', serif; font-style: italic; font-size: 26px;">"Hola a todos, de verdad gracias por estar aquí y por este tiempo que vamos a compartir. Antes de empezar, quería contarles con mucha sencillez lo que tengo en el corazón para estos encuentros que tendremos una vez a la semana."</p>
+                <p style="font-family: 'Lora', serif; font-style: italic; font-size: 1.4rem; color: #1e293b;">"Hola a todos, de verdad gracias por estar aquí y por este tiempo que vamos a compartir. Antes de empezar, quería contarles con mucha sencillez lo que tengo en el corazón para estos encuentros que tendremos una vez a la semana."</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Slide 3: Punto 1 -->
 <div class="slide-container" id="slide3">
     <h2 class="slide-title">1. Todos somos hermanos en Cristo</h2>
     <div class="content-area">
@@ -305,19 +356,18 @@ tr:last-child td { border-bottom: none; }
                 <p>No estamos aquí para hablar de religiones, ni para ver quién tiene la razón o quién sabe más; estamos aquí para sentarnos a la misma mesa, con respeto y con el cariño que nos tenemos.</p>
             </div>
             <div class="image-wrapper">
-                <img src="img/foto3.png" alt="Manos sosteniendo una biblia juntas">
+                <img src="img/foto3.jpg" alt="Manos sosteniendo una biblia juntas">
             </div>
         </div>
     </div>
 </div>
 
-<!-- Slide 4: Punto 2 -->
 <div class="slide-container" id="slide4">
     <h2 class="slide-title">2. Nuestro objetivo: Leer y Escudriñar</h2>
     <div class="content-area">
         <div class="two-column">
             <div class="image-wrapper">
-                <img src="img/foto4.png" alt="Lupa sobre texto de la biblia">
+                <img src="img/foto4.jpg" alt="Lupa sobre texto de la biblia">
             </div>
             <div>
                 <p>Mi intención es que hagamos algo muy valioso juntos: <strong>leer y escudriñar la Biblia</strong>.</p>
@@ -328,11 +378,10 @@ tr:last-child td { border-bottom: none; }
     </div>
 </div>
 
-<!-- Slide 5: Punto 3 -->
 <div class="slide-container" id="slide5">
     <h2 class="slide-title">3. Un espacio de libertad</h2>
     <div class="content-area">
-        <p style="margin-bottom: 40px; font-weight: 700; color: #1e293b;">Para que todos nos sintamos cómodos, quiero que esto quede muy claro:</p>
+        <p style="margin-bottom: 25px; font-weight: 700; color: #1e293b; text-align: center;">Para que todos nos sintamos cómodos, quiero que esto quede muy claro:</p>
         <div class="tile-container">
             <div class="tile">
                 <i class="fa-solid fa-users-slash"></i>
@@ -353,26 +402,24 @@ tr:last-child td { border-bottom: none; }
     </div>
 </div>
 
-<!-- Slide 6: Compartir la Vida -->
 <div class="slide-container bleed-image-layout" id="slide6">
     <div class="content-container">
         <h2 class="slide-title" style="border: none; padding: 0;">Compartir la vida</h2>
         <div class="content-area">
             <p>Lo que hace rico a este grupo es nuestra <strong>experiencia real</strong>.</p>
             <p>Queremos que cada uno cuente cómo un mensaje le dio paz en un momento de duda, o cómo le ayudó a entender algo en su día a día.</p>
-            <p style="font-size: 28px; color: #d4af37; font-weight: 700; margin-top: 20px;">Valen mucho más nuestras anécdotas y vivencias con la Palabra que cualquier teoría complicada.</p>
+            <p style="font-size: 1.5rem; color: #d4af37; font-weight: 700; margin-top: 15px;">Valen mucho más nuestras anécdotas y vivencias con la Palabra que cualquier teoría complicada.</p>
         </div>
     </div>
-    <img src="img/foto5.png" alt="Grupo diverso conversando amigablemente">
+    <img src="img/foto5.jpg" alt="Grupo diversos conversando amigablemente">
 </div>
 
-<!-- Slide 7: Punto 4 -->
 <div class="slide-container" id="slide7">
     <h2 class="slide-title">4. Una invitación para hoy</h2>
     <div class="content-area">
         <div class="two-column">
             <div class="image-wrapper">
-                <img src="img/foto6.png" alt="Sendero en campo dorado al amanecer">
+                <img src="img/foto6.jpg" alt="Sendero en campo dorado al amanecer">
             </div>
             <div>
                 <p>Sé que hay personas aquí que quizás nunca han leído la Biblia o que no se sienten familiarizadas con ella.</p>
@@ -382,24 +429,20 @@ tr:last-child td { border-bottom: none; }
     </div>
 </div>
 
-<!-- Slide 8: Punto 4 Incentivo -->
 <div class="slide-container" id="slide8">
     <h2 class="slide-title">Crecer juntos</h2>
     <div class="content-area">
-        <div class="tile-container">
-            <div class="tile" style="grid-column: span 3; border-bottom-color: #1e293b;">
-                <p>Nuestra intención es que, al oír cómo un versículo ha impactado y ayudado a un hermano en su vida real, eso les sirva de motivación e incentivo para que, poco a poco, ustedes también sientan el deseo de comenzar a leer y escudriñar por su cuenta. Estamos aquí para crecer juntos y aprender los unos de los otros a nuestro propio ritmo.</p>
-            </div>
+        <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-bottom: 6px solid #1e293b; width: 100%;">
+            <p>Nuestra intención es que, al oír cómo un versículo ha impactado y ayudado a un hermano en su vida real, eso les sirva de motivación e incentivo para que, poco a poco, ustedes también sientan el deseo de comenzar a leer y escudriñar por su cuenta. Estamos aquí para crecer juntos y aprender los unos de los otros a nuestro propio ritmo.</p>
         </div>
-        <p style="margin-top: 40px; text-align: center; font-family: 'Lora', serif; font-size: 24px; color: #1e293b;">"Simplemente somos un grupo de amigos y hermanos que quiere acercarse a la fuente de la Palabra y dejar que ella nos hable al corazón."</p>
+        <p style="margin-top: 30px; text-align: center; font-family: 'Lora', serif; font-size: 1.4rem; color: #1e293b;">"Simplemente somos un grupo de amigos y hermanos que quiere acercarse a la fuente de la Palabra y dejar que ella nos hable al corazón."</p>
     </div>
 </div>
 
-<!-- Slide 9: Distinción Fundamental -->
 <div class="slide-container" id="slide9">
     <h2 class="slide-title">Leer y Escudriñar la Biblia</h2>
     <div class="content-area">
-        <p style="font-size: 26px; margin-bottom: 40px; color: #1e293b; line-height: 1.6;">
+        <p style="font-size: 1.4rem; margin-bottom: 30px; color: #1e293b; line-height: 1.6; text-align: center;">
             <strong>Es una distinción fundamental que la misma Escritura establece.</strong> En el texto bíblico, leer y escudriñar representan dos niveles diferentes de relación con la Verdad:
         </p>
         <table>
@@ -416,14 +459,13 @@ tr:last-child td { border-bottom: none; }
                 </tr>
                 <tr>
                     <td><strong>Escudriñar</strong></td>
-                    <td>La profundidad de su comprensión.</td>
+                    <td>La profundidad de su comprensión técnica y espiritual.</td>
                 </tr>
             </tbody>
         </table>
     </div>
 </div>
 
-<!-- Slide 10: Meditación -->
 <div class="slide-container" id="slide10">
     <h2 class="slide-title">La obligación del creyente</h2>
     <div class="content-area">
@@ -431,47 +473,45 @@ tr:last-child td { border-bottom: none; }
             <div>
                 <p>La Biblia no presenta esto como una sugerencia, sino como una <strong>necesidad vital</strong>.</p>
                 <p>En <strong>Josué 1:8</strong>, se nos da la instrucción de que el libro de la ley no se aparte de nuestra boca, sino que <strong>meditemos en él de día y de noche</strong>.</p>
-                <p style="color: #d4af37; font-weight: 700;">La meditación es el puente entre leer y escudriñar; es procesar lo leído hasta que se convierte en parte de uno.</p>
+                <p style="color: #d4af37; font-weight: 700; text-align: center;">La meditación es el puente entre leer y escudriñar; es procesar lo leído hasta que se convierte en parte de uno.</p>
             </div>
             <div class="area-chart-container">
                 <svg viewBox="0 0 400 200" style="width: 100%; height: 100%;">
                     <path d="M0,180 Q100,160 200,80 T400,20 L400,200 L0,200 Z" fill="rgba(212, 175, 55, 0.2)" stroke="#d4af37" stroke-width="4" />
                     <text x="10" y="195" class="chart-label">Lectura</text>
                     <text x="320" y="195" class="chart-label">Escudriñar</text>
-                    <text x="200" y="40" class="chart-label" fill="#1e293b" font-weight="bold">MEDITACIÓN</text>
+                    <text x="200" y="40" class="chart-label" fill="#1e293b" font-weight="bold" text-anchor="middle">MEDITACIÓN</text>
                 </svg>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Slide 11: Mandatos -->
 <div class="slide-container" id="slide11">
     <h2 class="slide-title">Instrucciones de Vida</h2>
     <div class="content-area">
         <div class="tile-container">
             <div class="tile">
-                <h4 style="margin:0 0 10px 0; color:#d4af37;">Propósito</h4>
-                <p style="font-size: 18px;">"Y lo tendrá [el libro de la ley] con él, y leerá en él todos los días de su vida, para que aprenda a temer a Jehová su Dios... para ponerlas por obra."<br><strong>(Deut. 17:19)</strong></p>
+                <h4 style="margin:0 0 10px 0; color:#d4af37; font-size: 1.2rem;">Propósito</h4>
+                <p style="font-size: 1rem;">"Y lo tendrá [el libro de la ley] con él, y leerá en él todos los días de su vida, para que aprenda a temer a Jehová su Dios... para ponerlas por obra."<br><strong>(Deut. 17:19)</strong></p>
             </div>
             <div class="tile">
-                <h4 style="margin:0 0 10px 0; color:#d4af37;">Mandato</h4>
-                <p style="font-size: 18px;">"Escudriñad las Escrituras; porque a vosotros os parece que en ellas tenéis la vida eterna; y ellas son las que dan testimonio de mí."<br><strong>(Juan 5:39)</strong></p>
+                <h4 style="margin:0 0 10px 0; color:#d4af37; font-size: 1.2rem;">Mandato</h4>
+                <p style="font-size: 1rem;">"Escudriñad las Escrituras; porque a vosotros os parece que en ellas tenéis la vida eterna; y ellas son las que dan testimonio de mí."<br><strong>(Juan 5:39)</strong></p>
             </div>
             <div class="tile">
-                <h4 style="margin:0 0 10px 0; color:#d4af37;">Búsqueda</h4>
-                <p style="font-size: 18px;">"Si como a la plata la buscares, y la escudriñares como a tesoros, entonces entenderás el temor de Jehová."<br><strong>(Prov. 2:4-5)</strong></p>
+                <h4 style="margin:0 0 10px 0; color:#d4af37; font-size: 1.2rem;">Búsqueda</h4>
+                <p style="font-size: 1rem;">"Si como a la plata la buscares, y la escudriñares como a tesoros, entonces entenderás el temor de Jehová."<br><strong>(Prov. 2:4-5)</strong></p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Slide 12: Cierre -->
-<div class="slide-container full-bg-image" id="slide12" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('http://googleusercontent.com/image_collection/image_retrieval/9603968713475025305');">
+<div class="slide-container full-bg-image" id="slide12" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./img/amanecer.jpg');">
     <div class="overlay-box" style="text-align: center; border-left: none; border-bottom: 8px solid #d4af37;">
-        <h2 style="font-size: 50px; margin-bottom: 20px;">Hallarás el conocimiento de Dios</h2>
-        <p style="font-size: 24px; color: #1e293b;">Comencemos juntos este viaje por Su Palabra cada semana.</p>
-        <div style="margin-top: 40px; padding: 15px 30px; background: #1e293b; color: #d4af37; display: inline-block; font-weight: 700; border-radius: 4px;">
+        <h2 style="font-size: 2.8rem; margin-bottom: 20px;">Hallarás el conocimiento de Dios</h2>
+        <p style="font-size: 1.4rem; color: #1e293b;">Comencemos juntos este viaje por Su Palabra cada semana.</p>
+        <div style="margin-top: 30px; padding: 12px 25px; background: #1e293b; color: #d4af37; display: inline-block; font-weight: 700; border-radius: 4px; font-size: 1rem;">
             PRÓXIMA REUNIÓN: [2 Abril/20:00]
         </div>
     </div>
